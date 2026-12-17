@@ -146,7 +146,8 @@ def evaluate_vars(data, context=None):
             else:
                 pattern = var_pattern
             if var in context:
-                data = re.sub(pattern, str(context[var]), data)
+                # Use a function replacement so backslashes are inserted literally.
+                data = re.sub(pattern, lambda match: str(context[var]), data)
     return data
 
 

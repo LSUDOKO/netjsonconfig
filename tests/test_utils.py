@@ -131,6 +131,22 @@ class TestUtils(unittest.TestCase):
     def test_evaluate_vars_one_char(self):
         self.assertEqual(evaluate_vars("{{ a }}", {"a": "letter-A"}), "letter-A")
 
+    def test_evaluate_vars_backslashes(self):
+        with self.subTest("Backreference-like value"):
+            self.assertEqual(evaluate_vars("{{ x }}", {"x": r"\1"}), r"\1")
+
+        with self.subTest("Path value"):
+            self.assertEqual(
+                evaluate_vars("{{ path }}", {"path": r"C:\Users\test"}),
+                r"C:\Users\test",
+            )
+
+        with self.subTest("Multiple variables"):
+            self.assertEqual(
+                evaluate_vars("{{ a }} {{ b }}", {"a": r"\1", "b": r"C:\temp"}),
+                r"\1 C:\temp",
+            )
+
     def test_merge_list_override(self):
         template = [{"name": "test1", "tx": 1}]
         config = [{"name": "test1", "tx": 2}]

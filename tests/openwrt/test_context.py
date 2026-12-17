@@ -43,6 +43,12 @@ class TestContext(unittest.TestCase, _TabsMixin):
         output = o.render()
         self.assertIn("option description '{{ desc }}'", output)
 
+    def test_context_backslash(self):
+        config = {"general": {"description": "{{ path }}"}}
+        context = {"path": r"C:\Users\test"}
+        output = OpenWrt(config, context=context).render()
+        self.assertIn(r"option description 'C:\Users\test'", output)
+
     def test_context_bug(self):
         """
         see https://github.com/openwisp/netjsonconfig/issues/55
